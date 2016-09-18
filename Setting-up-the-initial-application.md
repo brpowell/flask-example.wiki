@@ -39,7 +39,7 @@ Your project structure should now look something like this
     (venv) $ ls
     static    templates    venv
 
-## Making a simple Flask app
+## Make a simple Flask app
 
 First you'll need the Flask package for your environment.
 
