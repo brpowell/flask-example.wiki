@@ -1,6 +1,10 @@
 ## Making a simple Flask app
 
-Open your editor, create a file called app.py, and type in the following
+First you'll need the Flask package for your environment.
+
+`(venv) $ pip install flask`
+
+Once that's done installing open your editor, create a file called app.py, and type in the following
 
     from flask import Flask
 
