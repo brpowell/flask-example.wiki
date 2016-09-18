@@ -119,3 +119,115 @@ A quicker way to delete
 
     >>> Book.query.filter_by(title='Windows 95 For Dummies').delete()
     1
+
+## More Advanced Models
+
+We can break up our Book example into a relationship. Perhaps we want to store more information about Authors. Open app.py
+
+    class Book(db.Model):
+        ...
+        # Change author to the following
+        author_id = db.Column(db.Integer, db.ForeignKey('authors.id'))
+        ...
+
+    class Author(db.Model):
+        __tablename__ = 'authors'
+        id = db.Column(db.Integer, primary_key=True)
+        name = db.Column(db.String)
+        bio = db.Column(db.Text)
+        books = db.relationship('Book', backref='author')
+
+        def __repr__(self):
+            return '<Author %r>' % self.name
+
+Here we have a 1 to many relationship between the Book and Author models. An Author can have many books, but a book can only have 1 author (For the sake of this example, only one author per book). 
+
+Since a Book has one author, we only need to define an author_id column for Book that contains a foreign key reference to the primary key of the authors table. In the Author class we define a relationship with the book class. This will generate a list of Book objects that reference an author. The backref argument adds a "back reference" from the Book model to the Author one (more on this later).
+
+Every time you want to enter the Python interpreter to run db commands, you'll have to import everything again, which gets pretty annoying after awhile. Especially as your number of object types grow. We can use flask script to automatically import stuff for us.
+
+`(venv) $ pip install flask_script`
+
+In app.py
+
+    from flask import Flask
+    from flask_sqlalchemy import SQLAlchemy
+    from flask_script import Manager, Shell
+
+    app = Flask(__name__)
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://localhost/swe'
+
+    db = SQLAlchemy(app)
+    manager = Manager(app)
+
+    # Routes here
+    # Models here
+
+    def shell_context():
+        context = {
+            'app': app,
+            'db': db,
+            'Book': Book,
+            'Author': Author
+        }
+        return context
+
+    manager.add_command('shell', Shell(make_context=shell_context))
+
+    if __name__ == "__main__":
+        manager.run()		# Update this line to use the manager
+
+Now we can fire up our shell with the objects imported automatically. You can also run the server like so
+
+`(venv) $ python app.py runserver`
+
+Fire up the shell for now though
+
+`(venv) $ python app.py shell`
+
+To use the new schema, we need to drop the old one and recreate it
+
+    >>> db.drop_all()
+    >>> db.create_all()
+
+Let's practice using the new relationship.
+
+    >>> a = Author(name='J. K. Rowling', bio="She made Harry Potter that is pretty crazy")
+    >>> b = Book(title="Harry Potter and the Philosopher's Stone", price=12.99, type='softcover')
+    >>> b2 = Book(title="Harry Potter and the Chamber of Secrets", price=12.99, type='softcover')
+    >>> b3 = Book(title="Harry Potter and the Prisoner of Azkaban", price=19.99, type='hardcover')
+
+    >>> db.session.add(a)
+    >>> db.session.add(b)
+    >>> db.session.add(b2)
+    >>> db.session.add(b3)
+    >>> db.session.commit()
+
+The books can be associated with the author in a number of different ways. We can take advantage of the backref argument we added earlier by assigning each book to the author
+
+    >>> b.author = a
+    >>> b2.author = a
+    >>> b3.author = a
+    >>> b.author.name
+    J. K. Rowling
+    >>> db.session.commit()
+
+Another way - Adding each book to the author's books
+
+    >>> a.books.append(b)
+    >>> a.books.append(b2)
+    >>> a.books.append(b3)
+    >>> db.session.commit()
+
+If we want to fetch an author and their books
+
+    >>> author = Author.query.filter_by(name='J. K. Rowling').first()
+    >>> print('Author: %s\nBio: %s' % (author.name, author.bio))
+    Author: J. K. Rowling
+    Bio: She made Harry Potter that is pretty crazy
+    >>> for book in author.books:
+    ...    print(book.title)
+    ...
+    Harry Potter and the Philosopher's Stone
+    Harry Potter and the Chamber of Secrets
+    Harry Potter and the Prisoner of Azkaban
