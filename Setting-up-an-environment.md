@@ -19,10 +19,6 @@ When you initialize a git repo in your project folder, make sure you add venv to
 
 You'll notice (venv) next to your commands. This is a reminder to you that you're working in a virtual environment. 
 
-Install the flask package. Remember this will only be installed to your environment.
-
-`(venv) $ pip install flask`
-
 
 ## Create the directory structure
 
