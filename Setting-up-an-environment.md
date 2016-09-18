@@ -1,4 +1,4 @@
-## Setting up virtual environment
+## Create a virtual environment
 
 Make a directory for your project
 
@@ -24,7 +24,7 @@ Install the flask package. Remember this will only be installed to your environm
 `(venv) $ pip install flask`
 
 
-## Setting up the directory structure
+## Create the directory structure
 
 A web application typically has a directory for templates and a directory for static contents. A Flask application will look for html documents in the templates folder.
 
