@@ -3,8 +3,10 @@
 For this class we'll be using PostgreSQL. On Mac an easy way to set it up is by downloading postgres.app
 from http://postgresapp.com. All you have to do is run the application and you have a postgresql server running.
 
+**Note: The UTCS machines do not have Postgresql installed. If you are using your own Windows or Linux machine there are packages out there similar to postgresapp to make setup easy.**
+
 Next you'll need to create a database for the application to connect to. With Postgres.app open, click on
-"Open psql" and a terminal window will open. In the window type the following. You can use whatever name you want, but I've chosen swe.
+"Open psql" and a terminal window will open. Opening the psql console may be different depending on your distribution. In the window type the following. You can use whatever name you want, but I've chosen swe.
 
     bryan=# create database swe;
     CREATE DATABASE
