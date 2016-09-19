@@ -77,4 +77,4 @@ In your project folder type the following
 
 In your browser, navigate to http://127.0.0.1:5000/ and you should be presented with "hello cs373f". Go ahead and test http://127.0.0.1:5000/books as well to see the other page.
 
-Next we'll set up the database
+Next we'll [set up the database](https://github.com/brpowell/flask-example/wiki/Working-with-a-database)
