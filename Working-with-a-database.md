@@ -233,3 +233,13 @@ If we want to fetch an author and their books
     Harry Potter and the Philosopher's Stone
     Harry Potter and the Chamber of Secrets
     Harry Potter and the Prisoner of Azkaban
+
+## Save Required Packages
+
+A slight detour - now would be a good time to "freeze" the required packages for your Flask app. When you eventually deploy your app to the web, it would be tedious to have to manually install the packages for your new environment manually. Go ahead and type the following in your terminal
+
+`pip freeze > requirements.txt`
+
+This saves all the packages you're using and their versions to a text file. When your project gets uploaded to the web (or even if it's cloned onto a new computer), you can easily reinstall the packages to the environment like so
+
+`pip install -r requirements.txt`
